@@ -65,6 +65,33 @@ h3,
   z-index: 2;
 }
 
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(16, 24, 38, 0.6);
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.back-btn:hover {
+  background: rgba(97, 242, 194, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .brand {
   font-weight: 700;
   margin: 0;

@@ -2,15 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { jsPDF } from "jspdf";
 
-const spacingScale = {
-  xs: "0.25rem",
-  sm: "0.5rem",
-  md: "0.75rem",
-  lg: "1rem",
-  xl: "1.5rem",
-  xxl: "2rem"
-};
-
 const initialForm = {
   projectName: "",
   sponsor: "",
@@ -128,6 +119,126 @@ const industryTemplates = {
       "Measured emissions reduction, supplier reporting completeness, energy-cost reduction, audit readiness.",
     communicationPlan:
       "Weekly PMO sync, monthly ESG committee briefing, quarterly public reporting prep."
+  },
+  government: {
+    name: "Citizen Services Digital Portal",
+    timeline: "20 weeks",
+    problemStatement:
+      "Residents navigate fragmented legacy systems to access permits, payments, and case updates, resulting in high call volumes and low satisfaction.",
+    objective:
+      "Launch a unified digital portal that reduces in-person visits by 40% and improves citizen satisfaction scores by 25%.",
+    scopeIn:
+      "Permit applications, payment processing, case status tracking, accessibility compliance, identity verification integration.",
+    scopeOut:
+      "Back-office case management re-architecture, inter-agency data sharing agreements, physical office redesign.",
+    stakeholders:
+      "City manager's office, IT department, permitting division, finance, accessibility coordinator, citizen advisory board.",
+    risks:
+      "Legacy system integration complexity, accessibility compliance gaps, staff adoption resistance, election-cycle priority shifts.",
+    successMetrics:
+      "Portal adoption rate, average transaction completion time, call volume reduction, accessibility audit pass rate, citizen satisfaction score.",
+    communicationPlan:
+      "Bi-weekly steering committee, monthly public progress update, weekly development standup, quarterly council briefing."
+  },
+  retail: {
+    name: "Omnichannel Inventory Optimization",
+    timeline: "14 weeks",
+    problemStatement:
+      "Disconnected inventory systems across stores and warehouses cause stockouts, over-ordering, and missed fulfilment SLAs.",
+    objective:
+      "Achieve real-time inventory visibility across all channels and reduce stockout incidents by 35%.",
+    scopeIn:
+      "Inventory data unification, demand forecasting model, store-level replenishment alerts, ship-from-store workflows.",
+    scopeOut:
+      "Warehouse automation hardware, supplier contract renegotiation, loyalty program redesign.",
+    stakeholders:
+      "Supply chain leadership, store operations, e-commerce team, merchandising, warehouse managers, technology partners.",
+    risks:
+      "Data quality inconsistencies across legacy POS systems, forecast model accuracy during seasonal peaks, change management at store level.",
+    successMetrics:
+      "Stockout rate reduction, order fulfilment speed, inventory carrying cost, forecast accuracy percentage.",
+    communicationPlan:
+      "Weekly cross-functional sync, bi-weekly merchandising review, monthly executive dashboard, quarterly vendor alignment."
+  },
+  manufacturing: {
+    name: "Predictive Maintenance Implementation",
+    timeline: "20 weeks",
+    problemStatement:
+      "Unplanned equipment downtime causes production delays, quality defects, and excessive maintenance spend.",
+    objective:
+      "Reduce unplanned downtime by 50% through sensor-driven predictive maintenance on critical production lines.",
+    scopeIn:
+      "IoT sensor deployment on priority equipment, data pipeline and analytics platform, alert and escalation workflows, technician mobile interface.",
+    scopeOut:
+      "Full factory floor sensor coverage, ERP replacement, robotics integration, workforce scheduling overhaul.",
+    stakeholders:
+      "Plant manager, maintenance engineering, production supervisors, IT/OT integration team, equipment vendors, quality assurance.",
+    risks:
+      "Sensor calibration and data noise, IT/OT network security concerns, technician training gaps, vendor lock-in on analytics platform.",
+    successMetrics:
+      "Unplanned downtime reduction, mean time between failures, maintenance cost per unit, first-time fix rate.",
+    communicationPlan:
+      "Daily production floor check-in, weekly engineering review, bi-weekly leadership update, monthly vendor performance review."
+  },
+  logistics: {
+    name: "Last-Mile Delivery Optimization",
+    timeline: "16 weeks",
+    problemStatement:
+      "Rising delivery costs and inconsistent ETAs erode margins and customer trust in last-mile operations.",
+    objective:
+      "Reduce last-mile delivery cost per parcel by 20% while improving on-time delivery rate to 95%.",
+    scopeIn:
+      "Route optimization engine, real-time driver tracking, dynamic ETA notifications, delivery exception handling workflows.",
+    scopeOut:
+      "Fleet vehicle procurement, warehouse sortation redesign, international shipping operations.",
+    stakeholders:
+      "Logistics operations, fleet management, customer experience team, technology, finance, third-party carrier partners.",
+    risks:
+      "Route optimization accuracy in dense urban areas, driver adoption of new tools, carrier API reliability, peak-season scalability.",
+    successMetrics:
+      "Cost per delivery, on-time delivery rate, customer delivery satisfaction, route efficiency ratio, exception resolution time.",
+    communicationPlan:
+      "Daily ops standup, weekly route performance review, bi-weekly carrier sync, monthly executive logistics report."
+  },
+  media: {
+    name: "Content Monetization Platform",
+    timeline: "18 weeks",
+    problemStatement:
+      "Ad revenue decline and fragmented subscription models limit content monetization and audience growth.",
+    objective:
+      "Launch an integrated monetization platform that increases average revenue per user by 30% within six months.",
+    scopeIn:
+      "Subscription tier management, ad placement optimization, content paywall logic, analytics dashboard, payment integration.",
+    scopeOut:
+      "Content creation tooling, editorial workflow overhaul, social media distribution strategy, brand partnership negotiations.",
+    stakeholders:
+      "Revenue operations, editorial leadership, product team, ad sales, engineering, audience development, finance.",
+    risks:
+      "Subscriber churn during paywall rollout, ad-blocker impact on revenue projections, payment gateway reliability, editorial resistance to gating content.",
+    successMetrics:
+      "Average revenue per user, subscriber conversion rate, ad fill rate, paywall pass-through rate, churn rate.",
+    communicationPlan:
+      "Weekly product sprint review, bi-weekly revenue ops sync, monthly editorial alignment, quarterly board revenue update."
+  },
+  construction: {
+    name: "Digital Project Tracking System",
+    timeline: "16 weeks",
+    problemStatement:
+      "Paper-based progress tracking and siloed communication between sites, contractors, and project offices cause schedule overruns and cost disputes.",
+    objective:
+      "Digitize site progress tracking and reduce schedule variance by 25% across active projects.",
+    scopeIn:
+      "Mobile progress capture app, photo documentation workflow, daily log automation, contractor portal, schedule dashboard.",
+    scopeOut:
+      "BIM modelling platform migration, procurement system overhaul, heavy equipment fleet management.",
+    stakeholders:
+      "Construction managers, site supervisors, project controls, subcontractors, safety officers, client representatives.",
+    risks:
+      "Low digital literacy on-site, intermittent connectivity at remote sites, contractor reluctance to adopt new reporting, data migration from legacy logs.",
+    successMetrics:
+      "Schedule variance reduction, daily log completion rate, dispute resolution time, rework incidence rate.",
+    communicationPlan:
+      "Daily site standup, weekly project controls review, bi-weekly client update, monthly executive portfolio review."
   }
 };
 
@@ -317,7 +428,21 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="top-bar">
-        <p className="brand">Project Charter Draftsman</p>
+        <div className="top-bar-left">
+          {showWorkspace && (
+            <button
+              className="back-btn"
+              onClick={() => setShowWorkspace(false)}
+              aria-label="Back to homepage"
+              title="Back to homepage"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+          )}
+          <p className="brand">Project Charter Draftsman</p>
+        </div>
         <button className="ghost-btn" onClick={() => setShowWorkspace((s) => !s)}>
           {showWorkspace ? "View Landing" : "Open Workspace"}
         </button>
@@ -358,7 +483,7 @@ export default function App() {
             </article>
             <article>
               <h3>Export Ready</h3>
-              <p>Download charter files as Markdown or JSON for handoff.</p>
+              <p>Download charter files as Markdown, JSON, or PDF for handoff.</p>
             </article>
           </section>
         </main>
@@ -381,6 +506,12 @@ export default function App() {
                   <option value="fintech">Fintech</option>
                   <option value="education">Education</option>
                   <option value="sustainability">Sustainability</option>
+                  <option value="government">Government</option>
+                  <option value="retail">Retail</option>
+                  <option value="manufacturing">Manufacturing</option>
+                  <option value="logistics">Logistics</option>
+                  <option value="media">Media &amp; Publishing</option>
+                  <option value="construction">Construction</option>
                 </select>
                 <button className="secondary-btn" onClick={applyIndustryTemplate}>
                   Apply Template
@@ -571,10 +702,7 @@ export default function App() {
       )}
 
       <footer className="site-footer">
-        <p>
-          Spacing scale: {spacingScale.xs} / {spacingScale.sm} / {spacingScale.md} /{" "}
-          {spacingScale.lg} / {spacingScale.xl} / {spacingScale.xxl}
-        </p>
+        <p>Project Charter Draftsman &mdash; Draft, refine, and export professional project charters.</p>
       </footer>
     </div>
   );
