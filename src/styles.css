@@ -349,3 +349,12 @@ button:hover,
     flex: 1;
   }
 }
+
+/* Charter check panel (shared review rules with the agent skill) */
+.charter-review { margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: 12px; border: 1px solid rgba(148, 163, 184, 0.35); background: rgba(15, 23, 42, 0.35); }
+.charter-review summary { cursor: pointer; font-weight: 600; }
+.charter-review ul { margin: 0.5rem 0 0; padding-left: 1.1rem; display: grid; gap: 0.35rem; }
+.charter-review .finding strong { text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.06em; margin-right: 0.4rem; }
+.charter-review .finding-blocker strong { color: #f87171; }
+.charter-review .finding-warning strong { color: #fbbf24; }
+.charter-review .finding-tip strong { color: #94a3b8; }

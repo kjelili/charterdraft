@@ -10,7 +10,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "video:render": "remotion render remotion/index.jsx DraftsmanDemo out/project-charter-demo.mp4"
+    "video:render": "remotion render remotion/index.jsx DraftsmanDemo out/project-charter-demo.mp4",
+    "test:skill": "node --test skill/test/*.test.js",
+    "package:skill": "cd skill/charterdraft && rm -f ../dist/charterdraft-skill.zip && mkdir -p ../dist && zip -r -X ../dist/charterdraft-skill.zip SKILL.md scripts references -x '*.DS_Store'"
   },
   "dependencies": {
     "framer-motion": "^12.6.3",
