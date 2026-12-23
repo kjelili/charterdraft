@@ -38,12 +38,12 @@ npm run build
 
 ## Deploy on Vercel
 
-This repository contains multiple projects, so configure Vercel to deploy this app from the `Charter Draftsman` directory.
+This repository contains multiple projects, so deploy from the repository root.
 
 ### Vercel dashboard (recommended)
 
 1. Import the repository to Vercel.
-2. In project settings, set **Root Directory** to `Charter Draftsman`.
+2. Leave **Root Directory** as the repository root.
 3. Keep framework preset as **Vite**.
 4. Confirm:
    - Install command: `npm install`
@@ -56,13 +56,13 @@ This repository contains multiple projects, so configure Vercel to deploy this a
 From the repository root:
 
 ```bash
-vercel --cwd "Charter Draftsman"
+vercel
 ```
 
 For production deployment:
 
 ```bash
-vercel --prod --cwd "Charter Draftsman"
+vercel --prod
 ```
 
 ## Render demo video
@@ -93,3 +93,13 @@ Detailed build and verification steps are documented in:
 ## Product reference
 
 - [Original app brief: Project Charter Draftsman](https://chatgpt.com/g/g-68dcde93af58819199924ee8e0098b05-project-charter-draftsman)
+
+## Agent skill
+
+`skill/charterdraft/` packages this app as a `SKILL.md` agent skill (Claude Code, Codex, Cursor and other
+SKILL.md-compatible agents) with a zero-dependency Node CLI that keeps data in one local JSON file and
+makes no network calls. The web app imports its rules from `skill/charterdraft/scripts/lib/core.mjs`, so the app and the skill always give the same results.
+
+- Try it: `node skill/charterdraft/scripts/charter.mjs --help`
+- Test: `npm run test`
+- Package for a marketplace: `skill:npm run package:skill` → `skill/dist/charterdraft-skill.zip` (SKILL.md at the zip root)
